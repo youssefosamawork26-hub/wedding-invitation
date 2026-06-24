@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layla & Karim — Wedding Invitation</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:wght@300;400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'snow': '#FEFEFE',
+            'blush': '#F8EDEE',
+            'beige': '#F5F1EC',
+            'rose':  '#D7B8B8',
+            'gold':  '#D4B483',
+            'gold-dark': '#B8934A',
+            'ink':   '#3A2E2E',
+            'ink-light': '#6B5A5A',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body:    ['Lato', 'sans-serif'],
+            arabic:  ['"Aref Ruqaa"', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─── Reset & base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F5F1EC;
+      color: #3A2E2E;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ─── Custom scrollbar ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #F5F1EC; }
+    ::-webkit-scrollbar-thumb { background: #D4B483; border-radius: 2px; }
+
+    /* ─── Typography helpers ─── */
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+    .font-arabic  { font-family: 'Aref Ruqaa', serif; }
+
+    /* ─── Bilingual stacked display (Arabic primary, English secondary) ─── */
+    .lang-ar {
+      display: block;
+      direction: rtl;
+    }
+    .lang-en {
+      display: block;
+      direction: ltr;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      opacity: 0.72;
+      font-size: 0.62em;
+      letter-spacing: 0.06em;
+      margin-top: 0.35em;
+    }
+    /* Eyebrow / label-style pairs (small uppercase tracked text) keep both lines same scale */
+    .lang-pair-label .lang-en {
+      font-family: 'Lato', sans-serif;
+      font-style: normal;
+      font-size: 0.85em;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-top: 0.3em;
+    }
+    /* Visually place Arabic above English without reordering markup */
+    :has(> .lang-ar):has(> .lang-en) {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .text-ltr { direction: ltr; text-align: left; }
+
+    /* ─── Hero background ─── */
+    .hero-bg {
+      background: linear-gradient(160deg,
+        #FEFEFE 0%,
+        #F8EDEE 30%,
+        #F5F1EC 60%,
+        #F8EDEE 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(212,180,131,0.10) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .star-lattice {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .star-lattice-fade {
+      opacity: 0;
+      animation: latticeFadeIn 2.4s ease 0.4s forwards;
+    }
+    @keyframes latticeFadeIn {
+      to { opacity: 0.5; }
+    }
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: #D4B483;
+      opacity: 0;
+      animation: sparkleTwinkle 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0.6); }
+      50%       { opacity: 0.85; transform: scale(1); }
+    }
+
+    /* ─── Gold gradient text ─── */
+    .gold-text {
+      background: linear-gradient(135deg, #D4B483 0%, #B8934A 40%, #D4B483 70%, #C9A96E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% auto;
+      animation: shimmerGold 6s linear infinite;
+    }
+    @keyframes shimmerGold {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ─── Monogram SVG path animation ─── */
+    .monogram-path {
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800;
+      animation: drawPath 3s ease forwards 0.5s;
+    }
+    @keyframes drawPath {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ─── Floating botanicals ─── */
+    .botanical {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.18;
+      animation: floatGently 8s ease-in-out infinite;
+    }
+    @keyframes floatGently {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    /* ─── Glassmorphism cards ─── */
+    .glass-card {
+      background: rgba(254, 254, 254, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 180, 131, 0.25);
+      box-shadow: 0 8px 32px rgba(58, 46, 46, 0.06), 0 1px 0 rgba(255,255,255,0.7) inset;
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .glass-card:hover {
+      box-shadow: 0 14px 40px rgba(58, 46, 46, 0.1), 0 1px 0 rgba(255,255,255,0.8) inset;
+      border-color: rgba(212, 180, 131, 0.4);
+    }
+
+    /* ─── Countdown ─── */
+    .countdown-digit {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1;
+      color: #3A2E2E;
+      letter-spacing: -0.02em;
+    }
+
+    /* ─── Timeline line ─── */
+    .timeline-line {
+      position: absolute;
+      right: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, #D4B483 15%, #D4B483 85%, transparent);
+      transform: translateX(50%);
+    }
+
+    /* ─── Divider ornament ─── */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #D4B483, transparent);
+    }
+
+    /* ─── Scroll reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(.22,.61,.36,1), transform 0.85s cubic-bezier(.22,.61,.36,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── CTA buttons ─── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2.2rem;
+      background: linear-gradient(135deg, #D4B483, #B8934A);
+      color: #FEFEFE;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 100px;
+      box-shadow: 0 4px 20px rgba(212,180,131,0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212,180,131,0.5);
+      opacity: 0.92;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2.2rem;
+      border: 1px solid #D4B483;
+      color: #B8934A;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(212,180,131,0.12);
+    }
+
+    /* ─── Bismillah ─── */
+    .bismillah-text {
+      background: linear-gradient(135deg, #B8934A 0%, #D4B483 35%, #9C7A3C 60%, #D4B483 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% auto;
+      letter-spacing: 0.02em;
+      animation: shimmerGold 7s linear infinite;
+    }
+
+    /* ═══════════════════════════════════════
+       LOADING SCREEN
+    ═══════════════════════════════════════ */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #FEFEFE 0%, #F8EDEE 35%, #F5F1EC 70%, #F0E6DC 100%);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+    #loader.loader-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    body.loading {
+      overflow: hidden;
+      height: 100vh;
+    }
+    .loader-ring {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin-bottom: 1.75rem;
+    }
+    .loader-ring svg {
+      width: 100%;
+      height: 100%;
+    }
+    .loader-ring-track {
+      fill: none;
+      stroke: rgba(212,180,131,0.18);
+      stroke-width: 1.2;
+    }
+    .loader-star {
+      fill: none;
+      stroke: url(#loader-gold-grad);
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 230;
+      stroke-dashoffset: 230;
+      animation: loaderStarDraw 1.9s cubic-bezier(.45,.05,.18,1) forwards;
+    }
+    @keyframes loaderStarDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    .loader-ring-glyph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-bismillah {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      background: linear-gradient(135deg, #B8934A 0%, #D4B483 40%, #9C7A3C 70%, #D4B483 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: loaderFadeIn 0.9s ease 0.3s forwards;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+    .loader-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+      letter-spacing: 0.12em;
+      color: #6B5A5A;
+      opacity: 0;
+      animation: loaderFadeIn 0.9s ease 0.6s forwards;
+    }
+    @keyframes loaderFadeIn {
+      to { opacity: 1; }
+    }
+    .loader-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #D4B483;
+      display: inline-block;
+      margin: 0 0.5em;
+      vertical-align: middle;
+      opacity: 0.7;
+    }
+
+    /* ─── Section spacing ─── */
+    .section { padding: 6rem 1.5rem; }
+    @media (min-width: 768px) { .section { padding: 8rem 2rem; } }
+
+    /* ─── Map frame ─── */
+    .map-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(58,46,46,0.12);
+      border: 1px solid rgba(212,180,131,0.2);
+    }
+
+    /* ─── Parallax container ─── */
+    .parallax-wrap { position: relative; }
+    .parallax-layer { will-change: transform; }
+
+    /* ─── Dress code card hover ─── */
+    .dress-card {
+      transition: transform 0.4s cubic-bezier(.22,.61,.36,1), box-shadow 0.4s ease;
+    }
+    .dress-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 50px rgba(58,46,46,0.1);
+    }
+
+    /* ─── Progress bar for countdown ─── */
+    @keyframes pulse-gold {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.6; }
+    }
+    .gold-pulse { animation: pulse-gold 2s ease-in-out infinite; }
+
+    /* ─── Footer ─── */
+    footer {
+      background: linear-gradient(180deg, #F5F1EC 0%, #F0E8E1 100%);
+      border-top: 1px solid rgba(212,180,131,0.2);
+    }
+
+    /* ─── Mobile timeline ─── */
+    @media (max-width: 767px) {
+      .timeline-line { right: 1.5rem; transform: none; }
+    }
+
+    /* ─── Reduced motion ─── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .star-lattice-fade { opacity: 0.5; }
+      .gold-text, .bismillah-text { background-position: 0% center; }
+    }
+  </style>
+</head>
+
+<body class="loading">
+
+  <!-- ══════════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-ring">
+      <svg viewBox="0 0 112 112">
+        <defs>
+          <linearGradient id="loader-gold-grad" x1="0" y1="0" x2="112" y2="112">
+            <stop offset="0%" stop-color="#D4B483"/>
+            <stop offset="50%" stop-color="#B8934A"/>
+            <stop offset="100%" stop-color="#D4B483"/>
+          </linearGradient>
+        </defs>
+        <circle class="loader-ring-track" cx="56" cy="56" r="50"/>
+        <path class="loader-star" d="M56 8 L70 30 L98 25 L88 52 L98 79 L70 74 L56 96 L42 74 L14 79 L24 52 L14 25 L42 30 Z"/>
+      </svg>
+      <div class="loader-ring-glyph">
+        <svg width="36" height="36" viewBox="0 0 90 90" fill="none">
+          <path d="M22 25 L22 58 L38 58" stroke="url(#loader-gold-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M48 25 L48 58 M48 40 L62 25 M48 40 L62 58" stroke="url(#loader-gold-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="45" cy="41" r="3" fill="#D4B483" opacity="0.8"/>
+        </svg>
+      </div>
+    </div>
+    <p class="loader-bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+    <p class="loader-names">Layla <span class="loader-dot"></span> Karim</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════════ -->
+  <section class="hero-bg min-h-screen flex flex-col items-center justify-center text-center px-6 py-24 relative parallax-wrap" id="hero">
+
+    <!-- Signature: Islamic eight-point star lattice, top -->
+    <svg class="star-lattice star-lattice-fade" style="top:-6%; left:50%; transform:translateX(-50%); width:min(92vw, 620px); height:auto;" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="khatim" width="100" height="100" patternUnits="userSpaceOnUse">
+          <g stroke="#D4B483" stroke-width="0.7" fill="none" opacity="0.85">
+            <path d="M50 8 L66 34 L92 26 L84 52 L92 78 L66 70 L50 96 L34 70 L8 78 L16 52 L8 26 L34 34 Z"/>
+            <circle cx="50" cy="52" r="14" />
+          </g>
+        </pattern>
+        <linearGradient id="lattice-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="white" stop-opacity="1"/>
+          <stop offset="100%" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="lattice-mask">
+          <rect x="0" y="0" width="600" height="220" fill="url(#lattice-fade)"/>
+        </mask>
+      </defs>
+      <rect x="0" y="0" width="600" height="220" fill="url(#khatim)" mask="url(#lattice-mask)"/>
+    </svg>
+
+    <!-- Signature: corner star medallions echoing Cairo mashrabiya screens -->
+    <svg class="star-lattice star-lattice-fade" style="top:6%; left:4%; width:64px; height:64px;" viewBox="0 0 64 64" fill="none">
+      <g stroke="#B8934A" stroke-width="0.9" opacity="0.7">
+        <path d="M32 4 L41 19 L58 16 L51 32 L58 48 L41 45 L32 60 L23 45 L6 48 L13 32 L6 16 L23 19 Z"/>
+        <circle cx="32" cy="32" r="9"/>
+      </g>
+    </svg>
+    <svg class="star-lattice star-lattice-fade" style="top:6%; right:4%; width:64px; height:64px;" viewBox="0 0 64 64" fill="none">
+      <g stroke="#B8934A" stroke-width="0.9" opacity="0.7">
+        <path d="M32 4 L41 19 L58 16 L51 32 L58 48 L41 45 L32 60 L23 45 L6 48 L13 32 L6 16 L23 19 Z"/>
+        <circle cx="32" cy="32" r="9"/>
+      </g>
+    </svg>
+
+    <!-- Floating botanical SVGs -->
+    <div class="botanical" style="top:-2%;left:-4%;width:340px;animation-delay:0s;">
+      <svg viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M170 320 Q80 240 60 140 Q40 40 170 20 Q300 40 280 140 Q260 240 170 320Z" stroke="#D4B483" stroke-width="1" fill="none"/>
+        <path d="M170 320 Q120 200 100 120 Q150 160 170 320Z" stroke="#D7B8B8" stroke-width="0.8" fill="none"/>
+        <path d="M170 320 Q220 200 240 120 Q190 160 170 320Z" stroke="#D7B8B8" stroke-width="0.8" fill="none"/>
+        <circle cx="170" cy="22" r="6" fill="#D4B483" opacity="0.5"/>
+        <path d="M130 80 Q150 60 170 80 Q150 100 130 80Z" fill="#D7B8B8" opacity="0.6"/>
+        <path d="M210 80 Q190 60 170 80 Q190 100 210 80Z" fill="#D7B8B8" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="botanical" style="bottom:-5%;right:-3%;width:280px;animation-delay:3s;animation-direction:reverse;">
+      <svg viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 240 Q120 180 200 80" stroke="#D4B483" stroke-width="1" fill="none"/>
+        <path d="M200 80 Q160 120 120 100 Q140 80 200 80Z" fill="#D7B8B8" opacity="0.5"/>
+        <path d="M200 80 Q180 140 150 150 Q160 120 200 80Z" fill="#D4B483" opacity="0.4"/>
+        <circle cx="40" cy="240" r="4" fill="#D7B8B8" opacity="0.6"/>
+        <path d="M70 220 Q90 200 100 180 Q80 200 70 220Z" stroke="#D4B483" stroke-width="0.8" fill="none"/>
+        <path d="M100 190 Q120 170 130 150 Q110 170 100 190Z" stroke="#D4B483" stroke-width="0.8" fill="none"/>
+      </svg>
+    </div>
+    <div class="botanical" style="top:15%;right:2%;width:180px;animation-delay:1.5s;">
+      <svg viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M90 280 L90 20" stroke="#D4B483" stroke-width="0.8" fill="none"/>
+        <path d="M90 80 Q50 60 30 30 Q70 50 90 80Z" fill="#D7B8B8" opacity="0.5"/>
+        <path d="M90 80 Q130 60 150 30 Q110 50 90 80Z" fill="#D7B8B8" opacity="0.5"/>
+        <path d="M90 130 Q50 110 30 80 Q70 100 90 130Z" fill="#D7B8B8" opacity="0.4"/>
+        <path d="M90 130 Q130 110 150 80 Q110 100 90 130Z" fill="#D7B8B8" opacity="0.4"/>
+        <path d="M90 180 Q55 160 35 130 Q72 152 90 180Z" fill="#D7B8B8" opacity="0.3"/>
+        <path d="M90 180 Q125 160 145 130 Q108 152 90 180Z" fill="#D7B8B8" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <!-- Twinkling sparkle accents -->
+    <div class="sparkle" style="top:18%; left:18%; width:5px; height:5px; animation-delay:0s;"></div>
+    <div class="sparkle" style="top:30%; right:22%; width:4px; height:4px; animation-delay:1.4s;"></div>
+    <div class="sparkle" style="top:62%; left:12%; width:3px; height:3px; animation-delay:2.6s;"></div>
+    <div class="sparkle" style="top:70%; right:16%; width:5px; height:5px; animation-delay:0.8s;"></div>
+    <div class="sparkle" style="top:45%; left:8%; width:3px; height:3px; animation-delay:3.4s;"></div>
+
+    <!-- Animated golden monogram -->
+    <div class="mb-8 parallax-layer" data-speed="0.3" style="opacity:0;animation: fadeUp 1.2s ease 0.2s forwards;">
+      <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="45" cy="45" r="43" stroke="url(#gold-ring)" stroke-width="0.8" stroke-dasharray="4 6"/>
+        <circle cx="45" cy="45" r="36" stroke="url(#gold-ring)" stroke-width="0.4" opacity="0.5"/>
+        <!-- L glyph -->
+        <path class="monogram-path" d="M22 25 L22 58 L38 58" stroke="url(#gold-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- K glyph -->
+        <path class="monogram-path" d="M48 25 L48 58 M48 40 L62 25 M48 40 L62 58" stroke="url(#gold-grad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Ampersand dot -->
+        <circle cx="45" cy="41" r="2.5" fill="url(#gold-grad)" opacity="0.7"/>
+        <defs>
+          <linearGradient id="gold-grad" x1="0" y1="0" x2="90" y2="90">
+            <stop offset="0%" stop-color="#D4B483"/>
+            <stop offset="50%" stop-color="#B8934A"/>
+            <stop offset="100%" stop-color="#D4B483"/>
+          </linearGradient>
+          <linearGradient id="gold-ring" x1="0" y1="0" x2="90" y2="90">
+            <stop offset="0%" stop-color="#D4B483" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#B8934A" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Bismillah -->
+    <p class="font-arabic bismillah-text reveal" style="font-size: clamp(1.3rem, 3.4vw, 1.9rem); margin-bottom: 1.1rem; font-weight:400;">
+      بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ
+    </p>
+
+    <!-- Eyebrow -->
+    <p class="font-body text-xs tracking-[0.28em] text-gold-dark uppercase mb-5 reveal lang-pair-label" style="--delay:0.3s">
+      <span class="lang-en">Together with their families</span>
+      <span class="lang-ar font-arabic text-sm">بمباركة عائلتيهما الكريمتين</span>
+    </p>
+
+    <!-- Names -->
+    <h1 class="font-display text-ink leading-none reveal reveal-delay-1" style="font-size: clamp(3.2rem, 10vw, 7.5rem); font-weight: 300; letter-spacing: -0.01em;">
+      <span class="lang-en block">Layla</span>
+      <span class="lang-ar block font-arabic" style="font-size:0.85em;">ليلى</span>
+    </h1>
+    <div class="ornament-divider my-4 w-48 mx-auto reveal reveal-delay-2">
+      <div class="ornament-line"></div>
+      <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
+        <path d="M0 5 Q6 0 12 5 Q18 10 24 5" stroke="#D4B483" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="ornament-line"></div>
+    </div>
+    <h1 class="font-display text-ink leading-none reveal reveal-delay-2" style="font-size: clamp(3.2rem, 10vw, 7.5rem); font-weight: 300; letter-spacing: -0.01em;">
+      <span class="lang-en block">&amp; Karim</span>
+      <span class="lang-ar block font-arabic" style="font-size:0.85em;">و كريم</span>
+    </h1>
+
+    <!-- Surnames -->
+    <p class="font-display italic text-ink-light mt-3 reveal reveal-delay-3" style="font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight:300; letter-spacing:0.04em;">
+      <span class="lang-en">El-Rashidi &amp; Mansour</span>
+      <span class="lang-ar font-arabic" style="font-style:normal;">الرشيدي و منصور</span>
+    </p>
+
+    <!-- Date & venue -->
+    <div class="mt-10 reveal reveal-delay-4">
+      <p class="font-display text-ink" style="font-size: clamp(1.2rem, 3vw, 1.65rem); font-weight:400; letter-spacing:0.08em;">
+        <span class="lang-en">Thursday, the Fifteenth of October 2026</span>
+        <span class="lang-ar font-arabic">الخميس، الخامس عشر من أكتوبر ٢٠٢٦</span>
+      </p>
+      <div class="ornament-divider my-4 w-32 mx-auto">
+        <div class="ornament-line"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-gold opacity-70"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <p class="font-body text-xs tracking-[0.22em] uppercase text-gold-dark">
+        <span class="lang-en">Four Seasons Hotel Cairo at The First Residence</span>
+        <span class="lang-ar font-arabic tracking-normal text-sm">فندق فور سيزونز القاهرة — فيرست ريزيدنس</span>
+      </p>
+    </div>
+
+    <!-- CTAs -->
+    <div class="flex flex-wrap gap-4 justify-center mt-12 reveal reveal-delay-4">
+      <a href="#rsvp" class="btn-primary">
+        <span class="lang-en">RSVP Now</span>
+        <span class="lang-ar font-arabic tracking-normal text-sm">تأكيد الحضور</span>
+      </a>
+      <a href="#details" class="btn-outline">
+        <span class="lang-en">Event Details</span>
+        <span class="lang-ar font-arabic tracking-normal text-sm">تفاصيل الحفل</span>
+      </a>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+      <p class="font-body text-xs tracking-[0.2em] uppercase text-ink-light">
+        <span class="lang-en">Scroll</span>
+        <span class="lang-ar font-arabic tracking-normal">اسحب للأسفل</span>
+      </p>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none" style="animation:scrollBounce 1.8s ease-in-out infinite;">
+        <rect x="6" y="4" width="4" height="8" rx="2" fill="#D4B483"/>
+        <path d="M8 18 L4 14 M8 18 L12 14" stroke="#D4B483" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       COUNTDOWN SECTION
+  ══════════════════════════════════════════ -->
+  <section class="section bg-blush" id="countdown">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="font-body text-xs tracking-[0.28em] uppercase text-gold-dark mb-3">
+          <span class="lang-en">Count with us</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">عدّ معنا</span>
+        </p>
+        <h2 class="font-display text-ink" style="font-size: clamp(2rem, 5vw, 3rem); font-weight:300; letter-spacing:-0.01em;">
+          <span class="lang-en">Until We Say <em class="gold-text" style="font-style:italic;">I Do</em></span>
+          <span class="lang-ar font-arabic" style="font-size:0.9em;">حتى نقول نعم</span>
+        </h2>
+      </div>
+
+      <!-- Countdown cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <div class="glass-card rounded-3xl p-6 md:p-8 text-center reveal">
+          <div class="countdown-digit" id="cd-days">00</div>
+          <div class="ornament-divider my-3">
+            <div class="ornament-line"></div>
+            <div class="w-1 h-1 rounded-full bg-gold opacity-60"></div>
+            <div class="ornament-line"></div>
+          </div>
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-ink-light">
+            <span class="lang-en">Days</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">أيام</span>
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 md:p-8 text-center reveal reveal-delay-1">
+          <div class="countdown-digit" id="cd-hours">00</div>
+          <div class="ornament-divider my-3">
+            <div class="ornament-line"></div>
+            <div class="w-1 h-1 rounded-full bg-gold opacity-60"></div>
+            <div class="ornament-line"></div>
+          </div>
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-ink-light">
+            <span class="lang-en">Hours</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">ساعات</span>
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 md:p-8 text-center reveal reveal-delay-2">
+          <div class="countdown-digit" id="cd-mins">00</div>
+          <div class="ornament-divider my-3">
+            <div class="ornament-line"></div>
+            <div class="w-1 h-1 rounded-full bg-gold opacity-60"></div>
+            <div class="ornament-line"></div>
+          </div>
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-ink-light">
+            <span class="lang-en">Minutes</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">دقائق</span>
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 md:p-8 text-center reveal reveal-delay-3">
+          <div class="countdown-digit gold-pulse" id="cd-secs">00</div>
+          <div class="ornament-divider my-3">
+            <div class="ornament-line"></div>
+            <div class="w-1 h-1 rounded-full bg-gold opacity-60"></div>
+            <div class="ornament-line"></div>
+          </div>
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-ink-light">
+            <span class="lang-en">Seconds</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">ثواني</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Wedding date badge -->
+      <div class="text-center mt-10 reveal">
+        <span class="inline-block font-display italic text-ink-light" style="font-size:1.1rem; font-weight:300;">
+          <span class="lang-en">15 . 10 . 2026</span>
+          <span class="lang-ar font-arabic" style="font-style:normal;">١٥ . ١٠ . ٢٠٢٦</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       EVENT DETAILS SECTION
+  ══════════════════════════════════════════ -->
+  <section class="section bg-snow" id="details">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="font-body text-xs tracking-[0.28em] uppercase text-gold-dark mb-3">
+          <span class="lang-en">Mark Your Calendar</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">دوّن في مفكرتك</span>
+        </p>
+        <h2 class="font-display text-ink" style="font-size: clamp(2rem, 5vw, 3rem); font-weight:300; letter-spacing:-0.01em;">
+          <span class="lang-en">Event Details</span>
+          <span class="lang-ar font-arabic" style="font-size:0.9em;">تفاصيل الحفل</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Ceremony -->
+        <div class="glass-card rounded-3xl p-8 text-center reveal dress-card">
+          <div class="w-14 h-14 mx-auto mb-6 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#F8EDEE,#F0E0E0);">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M13 2 L13 14 L20 10" stroke="#D4B483" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="13" cy="13" r="11" stroke="#D4B483" stroke-width="1" fill="none"/>
+              <circle cx="13" cy="13" r="1.5" fill="#D4B483"/>
+            </svg>
+          </div>
+          <p class="font-body text-xs tracking-[0.22em] uppercase text-gold-dark mb-2">
+            <span class="lang-en">Ceremony</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">مراسم الزواج</span>
+          </p>
+          <p class="font-display text-ink mb-1" style="font-size:1.9rem; font-weight:300;">6:00 <span style="font-size:1rem;letter-spacing:0.08em;">PM</span></p>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">The Grand Ballroom<br/>Level 2 — Nile Wing</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">قاعة الاحتفالات الكبرى<br/>الطابق الثاني — جناح النيل</span>
+          </p>
+        </div>
+
+        <!-- Venue -->
+        <div class="glass-card rounded-3xl p-8 text-center reveal reveal-delay-1 dress-card" style="border-color: rgba(212,180,131,0.45);">
+          <div class="w-14 h-14 mx-auto mb-6 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#F5F1EC,#EDE4D6);">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M13 2 C8.58 2 5 5.58 5 10 C5 16 13 24 13 24 C13 24 21 16 21 10 C21 5.58 17.42 2 13 2Z" stroke="#D4B483" stroke-width="1" fill="none"/>
+              <circle cx="13" cy="10" r="3" stroke="#D4B483" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <p class="font-body text-xs tracking-[0.22em] uppercase text-gold-dark mb-2">
+            <span class="lang-en">Venue</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">مكان الحفل</span>
+          </p>
+          <p class="font-display text-ink mb-1" style="font-size:1.15rem; font-weight:400; line-height:1.3;">
+            <span class="lang-en">Four Seasons Hotel Cairo<br/><em style="font-size:0.85em;font-weight:300;">at The First Residence</em></span>
+            <span class="lang-ar font-arabic" style="font-size:1rem;">فور سيزونز القاهرة<br/><span style="font-size:0.85em;">فيرست ريزيدنس</span></span>
+          </p>
+          <p class="font-body text-xs text-ink-light mt-2">
+            <span class="lang-en">35 Charles de Gaulle St, Giza</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">٣٥ شارع شارل ديغول، الجيزة</span>
+          </p>
+        </div>
+
+        <!-- Reception -->
+        <div class="glass-card rounded-3xl p-8 text-center reveal reveal-delay-2 dress-card">
+          <div class="w-14 h-14 mx-auto mb-6 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#F8EDEE,#F0E0E0);">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <path d="M7 8 L7 20 M19 8 L19 20 M4 8 L22 8" stroke="#D4B483" stroke-width="1" stroke-linecap="round"/>
+              <path d="M7 8 Q7 4 13 4 Q19 4 19 8" stroke="#D4B483" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <p class="font-body text-xs tracking-[0.22em] uppercase text-gold-dark mb-2">
+            <span class="lang-en">Reception</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">حفل الاستقبال</span>
+          </p>
+          <p class="font-display text-ink mb-1" style="font-size:1.9rem; font-weight:300;">7:30 <span style="font-size:1rem;letter-spacing:0.08em;">PM</span></p>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">The Nile Terrace<br/>Rooftop — Level 5</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">تراس النيل<br/>السطح — الطابق الخامس</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       EVENING TIMELINE
+  ══════════════════════════════════════════ -->
+  <section class="section" style="background:linear-gradient(180deg,#F5F1EC 0%,#F8EDEE 100%);" id="timeline">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="font-body text-xs tracking-[0.28em] uppercase text-gold-dark mb-3">
+          <span class="lang-en">The Evening Unfolds</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">ليلة لا تُنسى</span>
+        </p>
+        <h2 class="font-display text-ink" style="font-size: clamp(2rem, 5vw, 3rem); font-weight:300; letter-spacing:-0.01em;">
+          <span class="lang-en">A Night to Remember</span>
+          <span class="lang-ar font-arabic" style="font-size:0.9em;">ليلة لن تُنسى</span>
+        </h2>
+      </div>
+
+      <!-- Timeline items -->
+      <div class="relative" style="padding-inline-start: 3rem;">
+        <div class="timeline-line" style="left:1.5rem;"></div>
+
+        <!-- Item 1 -->
+        <div class="relative pb-10 reveal">
+          <div class="absolute w-3 h-3 rounded-full border-2 border-gold bg-blush" style="right:calc(1.5rem - 6px); top:5px;"></div>
+          <div class="mr-6">
+            <span class="font-display italic text-gold-dark" style="font-size:1.1rem;font-weight:300;">
+              5:00 <span style="font-style:normal;font-size:0.75rem;letter-spacing:0.1em;">PM</span>
+            </span>
+            <h3 class="font-display text-ink mt-1" style="font-size:1.3rem;font-weight:400;">
+              <span class="lang-en">Guests Arrival</span>
+              <span class="lang-ar font-arabic">استقبال الضيوف</span>
+            </h3>
+            <p class="font-body text-xs text-ink-light mt-1 leading-relaxed">
+              <span class="lang-en">Welcome drinks in the garden terrace overlooking the Nile</span>
+              <span class="lang-ar font-arabic tracking-normal text-sm">مشروبات ترحيبية في تراس الحديقة المطل على النيل</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pb-10 reveal reveal-delay-1">
+          <div class="absolute w-3 h-3 rounded-full border-2 border-gold bg-blush" style="right:calc(1.5rem - 6px); top:5px;"></div>
+          <div class="mr-6">
+            <span class="font-display italic text-gold-dark" style="font-size:1.1rem;font-weight:300;">
+              6:00 <span style="font-style:normal;font-size:0.75rem;letter-spacing:0.1em;">PM</span>
+            </span>
+            <h3 class="font-display text-ink mt-1" style="font-size:1.3rem;font-weight:400;">
+              <span class="lang-en">Ceremony</span>
+              <span class="lang-ar font-arabic">مراسم الزواج</span>
+            </h3>
+            <p class="font-body text-xs text-ink-light mt-1 leading-relaxed">
+              <span class="lang-en">An intimate ceremony in the Grand Ballroom</span>
+              <span class="lang-ar font-arabic tracking-normal text-sm">حفل زواج حميمي في قاعة الاحتفالات الكبرى</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pb-10 reveal reveal-delay-2">
+          <div class="absolute w-3 h-3 rounded-full border-2 border-gold bg-blush" style="right:calc(1.5rem - 6px); top:5px;"></div>
+          <div class="mr-6">
+            <span class="font-display italic text-gold-dark" style="font-size:1.1rem;font-weight:300;">
+              7:30 <span style="font-style:normal;font-size:0.75rem;letter-spacing:0.1em;">PM</span>
+            </span>
+            <h3 class="font-display text-ink mt-1" style="font-size:1.3rem;font-weight:400;">
+              <span class="lang-en">Dinner &amp; Speeches</span>
+              <span class="lang-ar font-arabic">العشاء والكلمات</span>
+            </h3>
+            <p class="font-body text-xs text-ink-light mt-1 leading-relaxed">
+              <span class="lang-en">A curated five-course dinner by Chef Amr Alaa</span>
+              <span class="lang-ar font-arabic tracking-normal text-sm">عشاء فاخر من خمسة أطباق على يد الشيف عمرو علاء</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="relative pb-10 reveal reveal-delay-3">
+          <div class="absolute w-3 h-3 rounded-full border-2 border-gold bg-blush" style="right:calc(1.5rem - 6px); top:5px;"></div>
+          <div class="mr-6">
+            <span class="font-display italic text-gold-dark" style="font-size:1.1rem;font-weight:300;">
+              8:45 <span style="font-style:normal;font-size:0.75rem;letter-spacing:0.1em;">PM</span>
+            </span>
+            <h3 class="font-display text-ink mt-1" style="font-size:1.3rem;font-weight:400;">
+              <span class="lang-en">First Dance</span>
+              <span class="lang-ar font-arabic">الرقصة الأولى</span>
+            </h3>
+            <p class="font-body text-xs text-ink-light mt-1 leading-relaxed">
+              <span class="lang-en">Layla &amp; Karim take the floor for the first time as one</span>
+              <span class="lang-ar font-arabic tracking-normal text-sm">ليلى وكريم يفتتحان حلبة الرقص لأول مرة معاً</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="relative reveal-delay-4 reveal">
+          <div class="absolute w-4 h-4 rounded-full border-2 border-gold bg-gold-dark opacity-80" style="right:calc(1.5rem - 8px); top:4px;"></div>
+          <div class="mr-6">
+            <span class="font-display italic text-gold-dark" style="font-size:1.1rem;font-weight:300;">
+              9:30 <span style="font-style:normal;font-size:0.75rem;letter-spacing:0.1em;">PM</span>
+            </span>
+            <h3 class="font-display text-ink mt-1" style="font-size:1.3rem;font-weight:400;">
+              <span class="lang-en">Celebration &amp; Dancing</span>
+              <span class="lang-ar font-arabic">الاحتفال والرقص</span>
+            </h3>
+            <p class="font-body text-xs text-ink-light mt-1 leading-relaxed">
+              <span class="lang-en">Live oriental band, Oriental Night orchestra &amp; open dance floor until midnight</span>
+              <span class="lang-ar font-arabic tracking-normal text-sm">فرقة موسيقى شرقية حية وحلبة رقص مفتوحة حتى منتصف الليل</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       DRESS CODE SECTION
+  ══════════════════════════════════════════ -->
+  <section class="section bg-snow" id="dresscode">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="font-body text-xs tracking-[0.28em] uppercase text-gold-dark mb-3">
+          <span class="lang-en">What to Wear</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">ماذا تلبس</span>
+        </p>
+        <h2 class="font-display text-ink" style="font-size: clamp(2rem, 5vw, 3rem); font-weight:300; letter-spacing:-0.01em;">
+          <span class="lang-en">Dress Code</span>
+          <span class="lang-ar font-arabic" style="font-size:0.9em;">كود الأناقة</span>
+        </h2>
+        <p class="font-body text-sm text-ink-light mt-4 max-w-md mx-auto leading-relaxed">
+          <span class="lang-en">Black tie preferred. We invite you to dress in soft, romantic tones.</span>
+          <span class="lang-ar font-arabic text-base">البدلة الرسمية مفضلة. ندعوكم للتألق بألوان رومانسية ناعمة.</span>
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Formal -->
+        <div class="glass-card rounded-3xl p-8 text-center dress-card reveal">
+          <div class="mx-auto mb-6" style="width:56px;height:56px;">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="#D4B483" stroke-width="0.8" opacity="0.5"/>
+              <!-- Tuxedo icon -->
+              <path d="M28 12 L22 22 L28 26 L34 22 Z" fill="#D7B8B8" opacity="0.8"/>
+              <path d="M22 22 L18 38 L28 36 L38 38 L34 22" fill="#D7B8B8" opacity="0.6"/>
+              <circle cx="28" cy="10" r="4" fill="#D7B8B8" opacity="0.6"/>
+              <path d="M25 22 L28 28 L31 22" fill="#FEFEFE"/>
+              <circle cx="28" cy="30" r="1" fill="#D4B483"/>
+              <circle cx="28" cy="33" r="1" fill="#D4B483"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-ink mb-2" style="font-size:1.3rem;font-weight:400;">
+            <span class="lang-en">Black Tie</span>
+            <span class="lang-ar font-arabic">ربطة عنق سوداء</span>
+          </h3>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">Tuxedo or dark suit,<br/>black tie preferred</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">بدلة رسمية داكنة<br/>أو سموكن</span>
+          </p>
+        </div>
+
+        <!-- Palette card -->
+        <div class="glass-card rounded-3xl p-8 text-center dress-card reveal reveal-delay-1" style="border-color:rgba(212,180,131,0.45);">
+          <div class="mx-auto mb-6" style="width:56px;height:56px;">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="#D4B483" stroke-width="0.8" opacity="0.5"/>
+              <circle cx="22" cy="26" r="7" fill="#D7B8B8" opacity="0.8"/>
+              <circle cx="34" cy="26" r="7" fill="#F8EDEE" stroke="#D4B483" stroke-width="0.5"/>
+              <circle cx="28" cy="36" r="7" fill="#D4B483" opacity="0.7"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-ink mb-2" style="font-size:1.3rem;font-weight:400;">
+            <span class="lang-en">Colour Palette</span>
+            <span class="lang-ar font-arabic">لوحة الألوان</span>
+          </h3>
+          <div class="flex justify-center gap-2 my-3">
+            <div class="w-5 h-5 rounded-full" style="background:#D7B8B8;" title="Dusty Rose"></div>
+            <div class="w-5 h-5 rounded-full" style="background:#F8EDEE; border:1px solid #D7B8B8;" title="Blush"></div>
+            <div class="w-5 h-5 rounded-full" style="background:#D4B483;" title="Gold"></div>
+            <div class="w-5 h-5 rounded-full" style="background:#6B5A5A;" title="Deep Mauve"></div>
+            <div class="w-5 h-5 rounded-full" style="background:#FEFEFE; border:1px solid #D7B8B8;" title="Ivory"></div>
+          </div>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">Blush, rose, gold, ivory<br/>&amp; deep mauve tones</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">وردي، ذهبي، عاجي<br/>وبنفسجي غامق</span>
+          </p>
+        </div>
+
+        <!-- Ladies -->
+        <div class="glass-card rounded-3xl p-8 text-center dress-card reveal reveal-delay-2">
+          <div class="mx-auto mb-6" style="width:56px;height:56px;">
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="27" stroke="#D4B483" stroke-width="0.8" opacity="0.5"/>
+              <!-- Dress icon -->
+              <circle cx="28" cy="14" r="5" fill="#D7B8B8" opacity="0.8"/>
+              <path d="M20 22 Q22 20 28 20 Q34 20 36 22 L38 42 L28 40 L18 42 Z" fill="#D7B8B8" opacity="0.6"/>
+              <path d="M22 22 L18 42" stroke="#D4B483" stroke-width="0.5" fill="none"/>
+              <path d="M34 22 L38 42" stroke="#D4B483" stroke-width="0.5" fill="none"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-ink mb-2" style="font-size:1.3rem;font-weight:400;">
+            <span class="lang-en">Ladies</span>
+            <span class="lang-ar font-arabic">السيدات</span>
+          </h3>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">Floor-length gown<br/>or elegant cocktail dress</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">فستان طويل أو<br/>كوكتيل أنيق</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Avoid note -->
+      <div class="text-center mt-8 reveal">
+        <p class="font-body text-xs text-ink-light tracking-wide italic">
+          <span class="lang-en">Please avoid white and ivory — those are reserved for the bride ✨</span>
+          <span class="lang-ar font-arabic text-sm" style="font-style:normal;">برجاء تجنب اللون الأبيض والعاجي — محجوزان للعروسة ✨</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       RSVP SECTION
+  ══════════════════════════════════════════ -->
+  <section class="section" style="background:linear-gradient(135deg,#F8EDEE,#F5F1EC);" id="rsvp">
+    <div class="max-w-lg mx-auto text-center">
+      <div class="mb-10 reveal">
+        <p class="font-body text-xs tracking-[0.28em] uppercase text-gold-dark mb-3">
+          <span class="lang-en">Join Us</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">انضم إلينا</span>
+        </p>
+        <h2 class="font-display text-ink mb-4" style="font-size: clamp(2rem, 5vw, 3rem); font-weight:300; letter-spacing:-0.01em;">
+          <span class="lang-en">Kindly RSVP</span>
+          <span class="lang-ar font-arabic" style="font-size:0.9em;">تأكيد الحضور</span>
+        </h2>
+        <p class="font-body text-sm text-ink-light leading-relaxed">
+          <span class="lang-en">Please confirm your attendance by<br/>the 30th of September, 2026</span>
+          <span class="lang-ar font-arabic text-base">الرجاء تأكيد حضوركم<br/>بحلول ٣٠ سبتمبر ٢٠٢٦</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 md:p-10 reveal reveal-delay-1">
+        <!-- Name -->
+        <div class="mb-5 text-right">
+          <label class="font-body text-xs tracking-[0.2em] uppercase text-gold-dark block mb-2">
+            <span class="lang-en">Full Name</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">الاسم الكامل</span>
+          </label>
+          <input type="text" placeholder="الاسم الكامل · Your name" class="w-full bg-blush border border-rose rounded-xl px-4 py-3 font-body text-sm text-ink outline-none focus:border-gold transition-colors" style="font-family:'Lato',sans-serif;"/>
+        </div>
+        <!-- Number of guests -->
+        <div class="mb-5 text-right">
+          <label class="font-body text-xs tracking-[0.2em] uppercase text-gold-dark block mb-2">
+            <span class="lang-en">Number of Guests</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">عدد الضيوف</span>
+          </label>
+          <select class="w-full bg-blush border border-rose rounded-xl px-4 py-3 font-body text-sm text-ink outline-none focus:border-gold transition-colors appearance-none" style="font-family:'Lato',sans-serif;">
+            <option>ضيف واحد · 1 Guest</option>
+            <option>ضيفان · 2 Guests</option>
+            <option>3 ضيوف · 3 Guests</option>
+            <option>4+ ضيوف · 4+ Guests</option>
+          </select>
+        </div>
+        <!-- Message -->
+        <div class="mb-6 text-right">
+          <label class="font-body text-xs tracking-[0.2em] uppercase text-gold-dark block mb-2">
+            <span class="lang-en">A Message for the Couple</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">رسالة للعروسين</span>
+          </label>
+          <textarea rows="3" placeholder="رسالة للعروسين · Send your warmest wishes..." class="w-full bg-blush border border-rose rounded-xl px-4 py-3 font-body text-sm text-ink outline-none focus:border-gold transition-colors resize-none" style="font-family:'Lato',sans-serif;"></textarea>
+        </div>
+        <button class="btn-primary w-full justify-center">
+          <span class="lang-en">Confirm Attendance</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">تأكيد الحضور</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MAP SECTION
+  ══════════════════════════════════════════ -->
+  <section class="section bg-beige" id="location">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="font-body text-xs tracking-[0.28em] uppercase text-gold-dark mb-3">
+          <span class="lang-en">Find Us</span>
+          <span class="lang-ar font-arabic tracking-normal text-sm">كيف تصلنا</span>
+        </p>
+        <h2 class="font-display text-ink mb-2" style="font-size: clamp(2rem, 5vw, 3rem); font-weight:300; letter-spacing:-0.01em;">
+          <span class="lang-en">The Venue</span>
+          <span class="lang-ar font-arabic" style="font-size:0.9em;">مكان الحفل</span>
+        </h2>
+        <p class="font-display italic text-ink-light" style="font-size:1.1rem;font-weight:300;">
+          <span class="lang-en">Four Seasons Hotel Cairo at The First Residence</span>
+          <span class="lang-ar font-arabic" style="font-style:normal;font-size:1rem;">فور سيزونز القاهرة — فيرست ريزيدنس</span>
+        </p>
+      </div>
+
+      <div class="map-frame reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.8!2d31.2108!3d30.0594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14584073f1e4f4b5%3A0x2c0a8eb78f9b2c10!2sFour+Seasons+Hotel+Cairo+at+The+First+Residence!5e0!3m2!1sen!2seg!4v1680000000000"
+          width="100%"
+          height="420"
+          style="border:0;display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Four Seasons Cairo Map"
+        ></iframe>
+      </div>
+
+      <!-- Address cards row -->
+      <div class="grid sm:grid-cols-3 gap-4 mt-6">
+        <div class="glass-card rounded-2xl p-5 text-center reveal">
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-gold-dark mb-1">
+            <span class="lang-en">Address</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">العنوان</span>
+          </p>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">35 Charles de Gaulle St<br/>Dokki, Giza, Egypt</span>
+            <span class="lang-ar font-arabic text-sm">٣٥ شارع شارل ديغول<br/>الدقي، الجيزة، مصر</span>
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center reveal reveal-delay-1">
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-gold-dark mb-1">
+            <span class="lang-en">Valet Parking</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">خدمة الفاليه</span>
+          </p>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">Complimentary valet<br/>available at the main entrance</span>
+            <span class="lang-ar font-arabic text-sm">فاليه مجاني<br/>عند المدخل الرئيسي</span>
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center reveal reveal-delay-2">
+          <p class="font-body text-xs tracking-[0.2em] uppercase text-gold-dark mb-1">
+            <span class="lang-en">Hotel Rooms</span>
+            <span class="lang-ar font-arabic tracking-normal text-sm">حجز الغرف</span>
+          </p>
+          <p class="font-body text-xs text-ink-light leading-relaxed">
+            <span class="lang-en">Preferred rate available<br/>Quote: <em>Layla &amp; Karim Wedding</em></span>
+            <span class="lang-ar font-arabic text-sm">سعر مخصوص متاح<br/>الكود: <em>Layla &amp; Karim</em></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER / CLOSING VERSE
+  ══════════════════════════════════════════ -->
+  <footer class="text-center py-16 px-6">
+    <div class="max-w-2xl mx-auto">
+      <!-- Star medallion, echoing the hero signature -->
+      <div class="mb-8 flex justify-center opacity-60">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" stroke="#D4B483" stroke-width="0.6" opacity="0.5"/>
+          <path d="M32 6 L41 21 L58 18 L51 32 L58 46 L41 43 L32 58 L23 43 L6 46 L13 32 L6 18 L23 21 Z" stroke="#B8934A" stroke-width="0.9" fill="none"/>
+          <circle cx="32" cy="32" r="7" fill="#D4B483" opacity="0.7"/>
+        </svg>
+      </div>
+      <p class="font-display italic text-ink-light mb-3" style="font-size:clamp(1.1rem,3vw,1.5rem);font-weight:300;line-height:1.6;">
+        <span class="lang-en">"And He placed between you love and mercy."<br/><span style="font-size:0.75em;letter-spacing:0.1em;font-style:normal;">— Quran 30:21</span></span>
+        <span class="lang-ar font-arabic" style="font-style:normal;font-size:clamp(1.1rem,3vw,1.4rem);">
+          "وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"<br/><span style="font-size:0.8em;">— القرآن الكريم ٣٠:٢١</span>
+        </span>
+      </p>
+      <div class="ornament-divider my-6 max-w-xs mx-auto">
+        <div class="ornament-line"></div>
+        <svg width="18" height="8" viewBox="0 0 18 8" fill="none">
+          <path d="M0 4 Q4.5 0 9 4 Q13.5 8 18 4" stroke="#D4B483" stroke-width="1" fill="none"/>
+        </svg>
+        <div class="ornament-line"></div>
+      </div>
+      <p class="font-display text-ink" style="font-size:1.3rem;font-weight:300;letter-spacing:0.05em;">
+        Layla &amp; Karim
+      </p>
+      <p class="font-body text-xs tracking-[0.2em] uppercase text-ink-light mt-2">
+        15 . 10 . 2026
+      </p>
+      <p class="font-body text-xs text-ink-light mt-8 opacity-50">
+        Designed with love &nbsp;·&nbsp; Cairo, Egypt
+      </p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <style>
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+  </style>
+
+  <script>
+    // ── Loading Screen ──
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      const minDisplay = 1400; // ms, lets the ring + bismillah animation breathe
+      const started = window.__loaderStart || performance.now();
+      const elapsed = performance.now() - started;
+      const wait = Math.max(0, minDisplay - elapsed);
+      setTimeout(() => {
+        loader.classList.add('loader-hidden');
+        document.body.classList.remove('loading');
+        setTimeout(() => loader.remove(), 800);
+      }, wait);
+    });
+    window.__loaderStart = performance.now();
+    // Safety net: never let the loader block the page for more than 6s
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      if (loader && !loader.classList.contains('loader-hidden')) {
+        loader.classList.add('loader-hidden');
+        document.body.classList.remove('loading');
+        setTimeout(() => loader.remove(), 800);
+      }
+    }, 6000);
+
+    // ── Countdown ──
+    const weddingDate = new Date('2026-10-15T18:00:00+02:00');
+
+    function updateCountdown() {
+      const now  = new Date();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent  = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent  = '00';
+        document.getElementById('cd-secs').textContent  = '00';
+        return;
+      }
+
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+
+      document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+      document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ── Scroll Reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ── Subtle Parallax for hero botanicals ──
+    const botanicals = document.querySelectorAll('.botanical');
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      botanicals.forEach((b, i) => {
+        const speed = i % 2 === 0 ? 0.08 : 0.05;
+        b.style.transform = `translateY(${sy * speed}px)`;
+      });
+    }, { passive: true });
+
+    // ── Monogram initial animation ──
+    const monogramSvg = document.querySelector('.monogram-path');
+    // paths animate via CSS; ensure parent fades in
+    const monoWrap = document.querySelector('.parallax-layer[data-speed]');
+    if (monoWrap) {
+      monoWrap.style.animation = 'fadeUp 1.2s ease 0.2s forwards';
+    }
+  </script>
+</body>
+</html>
